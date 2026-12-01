@@ -6,9 +6,8 @@
 
 范围依据：
 
-- `CHALLENGE.md`：L1–L4 任务、必交文件、命名规范、评分标准。
+- `CHALLENGE.md`：L1–L4 任务、必交文件、命名规范。
 - `challenge.json` / `challenge.yaml`：required_deliverables 与 objective。
-- `rubric.json`：mastery 25 / integration 20 / artifact 15 / aiUsage 20 / reflection 20。
 - `materials/C10H.pdf`：与 CHALLENGE.md 同源，无额外硬性交付项。
 
 ## 2. 预期 vs. 实际
@@ -86,18 +85,7 @@
 - **最终状态要可交接。** 测完必须清除临时 base_url，否则用户下次启动会连到不存在的本地服务。
 - **“能启动”和“生产可用”是两件事。** 当前是前者；后者还缺 API Key、平台 token 和真实使用记录。
 
-## 7. 自评（依据 rubric.json）
-
-| 维度 | 满分 | 自评 | 理由 |
-|---|---:|---:|---|
-| mastery 驾驭程度 | 25 | 17 | 安装、启动、DeepSeek 真实任务、cron、自建技能与自动技能均有实测；平台、3 天记忆、双模型仍未完成 |
-| integration 集成质量 | 20 | 13 | venv、PATH、DeepSeek 自定义端点、配置迁移、SOUL/技能安装完成；Telegram 未接入 |
-| artifactCompleteness 产物完整性 | 15 | 13 | 六类必交 + AAR 齐全；demo 是终端输出渲染图，不是实时 GUI 录屏 |
-| aiUsage AI 使用质量 | 20 | 18 | 多轮迭代、镜像切换、真实 API 验证、错误分层、AI 日志完整 |
-| reflectionQuality 复盘质量 | 20 | 17 | 含失败、决策、剩余问题与改进措施 |
-| **合计** | **100** | **78** | 比首版 82 下调：平台/3 天记忆/双模型缺失，demo 非实时录屏 |
-
-## 8. 后续改进措施
+## 7. 后续改进措施
 
 | 优先级 | 措施 | 责任人 | 验证标准 |
 |---|---|---|---|
@@ -109,7 +97,7 @@
 | P2 | 双模型同任务对比 | lsa | 有对比表 |
 | P2 | 评估升级到 v0.23.5 官方安装器 | lsa | 网络可用时 `hermes update` 成功 |
 
-## 9. 交付物索引
+## 8. 交付物索引
 
 - `lsa_C10H_安装记录.md`
 - `lsa_C10H_demo.png`

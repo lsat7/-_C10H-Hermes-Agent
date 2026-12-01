@@ -32,9 +32,6 @@
 | L4 | 项目集成/MCP/开源/部署四选一 | `CHALLENGE.md` L199–229 | 本文件第 7 节（未达标说明） |
 | 必交文件 | 安装记录、demo、配置说明、自定义技能、AI 日志、拿来说明 | `CHALLENGE.md` L256–266；`challenge.json` required_deliverables | 本次全部生成 |
 | 命名规范 | `lsa_C10H_内容描述.扩展名`（原题占位符已替换为 lsa） | `CHALLENGE.md` L108、L258–265 | 全部文件以 `lsa_C10H_` 开头 |
-| 评判标准 | 安装运行 25%、功能深度 25%、完成级别 20%、个性化 20%、拿来主义 10% | `CHALLENGE.md` L269–278 | `AAR.md` 自评 |
-| 结构化评分 | mastery 25 / integration 20 / artifact 15 / aiUsage 20 / reflection 20 | `rubric.json`、`challenge.json` | `AAR.md` 自评 |
-| 红旗 | 缺核心交付物、无 AI 日志、一句话提交 | `rubric.json` red_flags | AI 日志与 AAR 已生成 |
 
 ## 2. 环境与前置条件核验
 

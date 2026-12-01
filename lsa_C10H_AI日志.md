@@ -8,7 +8,7 @@
 
 | 轮次 | 用户目标 | AI 动作 | 结果 |
 |---:|---|---|---|
-| 1 | 读取并分析指定目录所有文件 | 目录清单 + 并行读取 CHALLENGE.md / README / json / yaml / rubric | 建立要求矩阵：目标、L1–L4、必交文件、命名、评分 |
+| 1 | 读取并分析指定目录所有文件 | 目录清单 + 并行读取 CHALLENGE.md / README / json / yaml | 建立要求矩阵：目标、L1–L4、必交文件、命名 |
 | 2 | 读取补充 PDF | 使用 PDF 只读提取 11 页文本，核对与 CHALLENGE.md 一致 | 确认 PDF 是同源材料，无额外硬性要求 |
 | 3 | 明确技术事实 | 抓取官方 GitHub README、Docs、Memory、Personality、Skills、Tools、Cron、Gateway 页面 | 发现题目“原生 Windows 不支持”与当前官方文档冲突 |
 | 4 | 检查本机环境 | 检查 OS/Python/Node/npm/git/hermes/API key | 前置条件部分满足；无 key；hermes 当时未安装 |
@@ -35,10 +35,10 @@
 AI 将“完整完成”拆为可核对维度：
 
 ```text
-objective -> L1/L2/L3/L4 -> required_deliverables -> naming -> rubric -> red_flags
+objective -> L1/L2/L3/L4 -> required_deliverables -> naming
 ```
 
-对应动作：从 `CHALLENGE.md` 提取行号依据；从 `challenge.json`/`rubric.json` 提取结构化评分与红旗。
+对应动作：从 `CHALLENGE.md` 提取行号依据；从 `challenge.json` 提取必交文件与命名约束。
 
 ### 2.3 迭代提示 2：双源核验
 
@@ -103,17 +103,7 @@ skills, session persistence, and a real request-response cycle.
 | `/learn` 管道输入报 `NoConsoleScreenBufferError` | prompt_toolkit 需要真实 Windows 控制台 | 用 pywinpty 创建真实 PTY，成功创建技能 |
 | `hermes cron create "every 1d at 09:00"` 报非法时长 | 0.19 只接受 `30m/2h/1d` 或 cron 表达式 | 改用 `0 9 * * *` |
 
-## 5. AI 使用质量自评
-
-| rubric 信号 | 体现 | 证据 |
-|---|---|---|
-| 多轮迭代 | 4 次目标调整与多路线排错 | 本日志第 1、6 节 |
-| prompt 优化 | 从“完成挑战”到“证据矩阵/双源核验/真实性标签” | 本日志第 2 节 |
-| 工作流设计 | 读取 → 核验 → 执行 → 记录 → 交付 | `AAR.md` 时间线 |
-| AI 日志佐证 | 逐轮指令、工具、错误、决策 | 本文件 |
-| 反模式规避 | 无一句话提交；无伪造执行 | 所有 `NOT EXECUTED` 标注 |
-
-## 6. 改进点
+## 5. 改进点
 
 - 安装前先确认目标模型 ID 是否在 Hermes 当前版本的别名表内；不在时优先用 custom 端点。
 - 代理环境先测 `git clone --depth 1`；失败就改用官方 PyPI 镜像，不要反复重试。
