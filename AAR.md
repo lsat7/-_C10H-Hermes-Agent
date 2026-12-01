@@ -16,7 +16,7 @@
 |---|---|---|
 | Day 1 安装 | 安装脚本 → setup → model → CLI 对话 | **安装成功 v0.19.0**；`hermes --version` / `doctor` / `tools` 可用 |
 | Day 1 启动 | CLI 能启动并完成一次请求-响应 | **成功**：本地 OpenAI 兼容测试桩返回 `LOCAL_MOCK_OK`；TUI 横幅正常 |
-| Day 2–3 集成 | Telegram + 工具 + 技能 + cron | 工具与自定义技能已验证；Telegram 无 token、cron 未创建 |
+| Day 2–3 集成 | Telegram + 工具 + 技能 + cron | 工具与自定义技能已验证；cron 已创建并完成手动+自动触发验证；Telegram 无 token，平台对话未完成 |
 | Day 3–5 定制 | SOUL + 3 天记忆 + 自定义技能 + 双模型 | SOUL 与技能已安装；3 天记忆/双模型未执行 |
 | Day 5–7 复盘 | 个性化配置 + AAR | 完成本 AAR 与全部文档交付 |
 
@@ -92,7 +92,7 @@
 | P0 | 补一张真实终端/窗口截图（当前为输出渲染图） | lsa | 截图能看到命令、session ID、回答 |
 | P0 | 配置 Telegram Bot token + allowlist | lsa | `hermes gateway status` 显示运行，完成一次平台对话 |
 | P1 | 保留 DeepSeek Key 并清理 `.env` 中重复别名 | lsa | `hermes status` 仅显示必要凭据 |
-| P1 | 创建并手动触发一个 cron 任务 | lsa | `hermes cron list` 有记录，输出落盘 |
+| P1 | 为 cron 增加失败告警与输出日志轮转 | lsa | 任务失败时能收到告警，日志目录不无限增长 |
 | P2 | 连续 3 天 `/new` 并验证 USER.md/MEMORY.md | lsa | 有 3 个日期的回忆记录 |
 | P2 | 双模型同任务对比 | lsa | 有对比表 |
 | P2 | 评估升级到 v0.23.5 官方安装器 | lsa | 网络可用时 `hermes update` 成功 |
